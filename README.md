@@ -1,16 +1,121 @@
-# React + Vite
+## 🎨 My Internship Selection UI Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, modern React + Vite user interface built as part of an internship selection assignment.
+The project showcases UI design skills, component structure, animations, and user interaction design — all implemented with React, Framer Motion, and pure CSS (light-grey theme).
 
-Currently, two official plugins are available:
+## 📦 Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Tech	Purpose
+React (Vite)	High-speed frontend framework
+Framer Motion	Smooth UI animations
+Pure CSS	Custom grey UI theme, responsive layout
+JavaScript (ES6+)	Component logic
+Vite Dev Server	Fast hot-reloading during development
+🧩 Features Implemented
+✔️ About Widget
 
-## React Compiler
+Tab system (About Me / Experiences / Recommended)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Smooth fade animations
 
-## Expanding the ESLint configuration
+Scrollable text area
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Clean black tab buttons
+
+Modern light-grey card
+
+✔️ Gallery Widget
+
++ Add Image (file upload, instant preview)
+
+Horizontal image scrolling strip
+
+Black arrow buttons for navigation
+
+Grey neumorphic image cards
+
+Smooth animation when new images appear
+
+✔️ Responsive Layout
+
+Centered stacked widgets
+
+Scales down cleanly on mobile
+
+Comfortable spacing and large typography
+
+## 🎨 UI Theme
+
+Built intentionally with a soft, professional light-grey aesthetic:
+
+Light grey background
+
+Grey cards
+
+Black buttons & section headers
+
+Smooth shadows for depth
+
+Larger typography for a clean, modern look
+
+Ideal for dashboard-style interfaces and form-based applications.
+
+## 🛠️ Running the Project
+
+1. Clone the repository
+git clone https://github.com/your-username/my-internship-ui.git
+cd my-internship-ui
+
+2. Install dependencies
+npm install
+
+3. Run the development server
+npm run dev
+
+4. Build for production
+npm run build
+
+5. Preview production build
+npm run preview
+
+## 📁 Folder Structure
+my-internship-ui/
+│
+├── public/
+│   └── sample-1.jpg
+│
+└── src/
+    ├── main.jsx
+    ├── App.jsx
+    ├── styles.css
+    └── components/
+        ├── AboutWidget.jsx
+        └── GalleryWidget.jsx
+
+## 🔮 Future Enhancements
+
+(optional section that impresses reviewers)
+
+Add dark mode toggle
+
+Drag-to-scroll gallery
+
+Backend integration (Node + Firebase)
+
+User authentication
+
+Save uploaded images persistently
+
+## 🧑‍💻 Author
+Koushik Sagar
+
+
+## 🔗 Feel free to connect:
+
+- 🌐 Portfolio: [koushiksagar.framer.website](https://koushiksagar.framer.website/)
+- 💬 Discord: [@ShadowSLayerr](https://discordapp.com/users/1012026647978975245)
+- 📫 Email: [koushiksagarr@gmail.com](mailto:koushiksagarr@gmail.com)
+
+⭐ If you liked this project
+
+Consider giving a star ⭐ on GitHub — it motivates me to build more!
