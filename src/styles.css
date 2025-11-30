@@ -1,0 +1,290 @@
+/* ===========================================================
+   styles.css — Global stylesheet (single file)
+   - For: my-internship-ui (Vite + React)
+   - Single global file to style About + Gallery widgets
+   =========================================================== */
+
+/* --------------------
+   CSS Variables & Reset
+   -------------------- */
+:root{
+  --bg-1: #0f1112;
+  --bg-2: #151719;
+  --card-bg: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.14));
+  --muted: #9ea6ad;
+  --text: #d7dbe0;
+  --pill-bg: #0f1113;
+  --panel-border: rgba(255,255,255,0.04);
+  --accent: #67b7ff;
+  --shadow-dark: rgba(0,0,0,0.66);
+  --shadow-light: rgba(255,255,255,0.02);
+  --radius-lg: 18px;
+}
+
+/* Basic reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body,#root { height: 100%; }
+body {
+  min-height: 100%;
+  background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 32px;
+  line-height: 1.5;
+}
+
+/* Utility */
+.visually-hidden {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden; clip: rect(1px,1px,1px,1px); white-space: nowrap;
+}
+
+/* --------------------
+   Page layout
+   -------------------- */
+.page-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  gap: 40px;
+}
+
+/* width chosen so widgets look like a column on desktop but still responsive */
+.widget-stack {
+  width: 640px;
+  max-width: calc(100% - 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* --------------------
+   Card base (neumorphic)
+   -------------------- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--panel-border);
+  padding: 20px;
+  box-shadow:
+    10px 10px 28px var(--shadow-dark),
+    -6px -6px 18px var(--shadow-light);
+}
+
+/* override for larger padding where needed */
+.card.p-lg { padding: 28px; }
+
+/* --------------------
+   Tabs / About widget
+   -------------------- */
+.tabs {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.tab {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--muted);
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  box-shadow: inset 4px 4px 10px rgba(0,0,0,0.6), inset -4px -4px 10px rgba(255,255,255,0.02);
+  transition: transform .12s ease, color .12s ease, background .12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab:hover { transform: translateY(-2px); }
+.tab:active { transform: translateY(0); }
+
+.tab.active {
+  background: #15191d;
+  color: #ffffff;
+  box-shadow: inset 6px 6px 14px rgba(0,0,0,0.65), inset -6px -6px 12px rgba(255,255,255,0.02);
+}
+
+/* focus accessibility */
+.tab:focus {
+  outline: 3px solid rgba(103,183,255,0.16);
+  outline-offset: 4px;
+}
+
+/* About scroll area */
+.scroll-area {
+  margin-top: 16px;
+  height: 220px;
+  overflow-y: auto;
+  padding-right: 8px;
+  color: #cfd6da;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* small visual separator (optional) */
+.card + .card { margin-top: 4px; }
+
+/* --------------------
+   Gallery widget
+   -------------------- */
+.gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* pill label on left */
+.pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: #e6eef7;
+  font-weight: 600;
+  box-shadow: inset 4px 4px 8px rgba(0,0,0,0.6), inset -4px -4px 8px rgba(255,255,255,0.02);
+}
+
+/* group of buttons on right */
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* generic rounded button */
+.button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: #e6eef7;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: inset 4px 4px 10px rgba(0,0,0,0.6), inset -4px -4px 8px rgba(255,255,255,0.02);
+  transition: transform .12s ease, box-shadow .12s;
+}
+.button:hover { transform: translateY(-2px); }
+.button:active { transform: translateY(0); }
+.button:focus { outline: 3px solid rgba(103,183,255,0.14); outline-offset: 4px; }
+
+/* round arrow buttons */
+.round-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--pill-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  color: #e6eef7;
+  font-weight: 700;
+  box-shadow: 8px 8px 18px rgba(0,0,0,0.55), -4px -4px 12px rgba(255,255,255,0.02);
+  transition: transform .12s ease;
+}
+.round-btn:hover { transform: translateY(-3px) scale(1.02); }
+.round-btn:active { transform: translateY(0) scale(.98); }
+.round-btn:focus { outline: 3px solid rgba(103,183,255,0.14); outline-offset: 4px; }
+
+/* gallery strip */
+.gallery-strip {
+  margin-top: 18px;
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-behavior: smooth;
+}
+
+/* gallery item */
+.gallery-image {
+  min-width: 150px;
+  height: 150px;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #0b0c0d;
+  box-shadow: 6px 6px 18px rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gallery-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* small caption under images (optional) */
+.gallery-image .caption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* --------------------
+   File input hack (hide default input)
+   -------------------- */
+input[type="file"] { display: none; }
+
+/* --------------------
+   Scrollbar styling (webkit)
+   -------------------- */
+.scroll-area::-webkit-scrollbar,
+.gallery-strip::-webkit-scrollbar {
+  height: 10px; width: 10px;
+}
+.scroll-area::-webkit-scrollbar-thumb,
+.gallery-strip::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border-radius: 999px;
+  border: 2px solid transparent;
+}
+
+/* --------------------
+   Small responsive tweaks
+   -------------------- */
+@media (max-width: 820px) {
+  .widget-stack { width: 100%; gap: 20px; padding: 0 12px; }
+  .gallery-image { min-width: 130px; height: 130px; }
+  .scroll-area { height: 180px; }
+  .page-container { padding: 18px 12px; }
+}
+
+@media (max-width: 480px) {
+  body { padding: 18px; }
+  .round-btn { width: 36px; height: 36px; }
+  .gallery-image { min-width: 120px; height: 120px; }
+  .tabs { gap: 8px; }
+  .tab { padding: 8px 12px; font-size: 13px; }
+}
+
+/* --------------------
+   Helpful utility classes (small)
+   -------------------- */
+.text-muted { color: var(--muted); }
+.flex { display: flex; }
+.center { display: flex; align-items: center; justify-content: center; }
+.gap-sm { gap: 8px; }
+
+/* --------------------
+   Minor interaction helpers for JS/Framer Motion
+   -------------------- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* end of file */
